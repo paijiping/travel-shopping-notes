@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <title>旅途購物筆記</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">旅</span><span>旅途購物筆記<small>TRAVEL SHOPPING NOTES</small></span></a>
+      <span class="topbar-label">JAPAN EDITION <span>✳</span></span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="intro-copy"><div class="eyebrow"><span></span> YOUR JAPAN CHECKLIST</div><h1>把想買的，<br>一一帶回家<span class="period">。</span></h1><p>出發前做功課，旅途中輕鬆買。</p></div>
+        <div class="intro-image" role="img" aria-label="日本街景"><span>JAPAN<br><b>お買い物</b></span></div>
+      </section>
+
+      <section class="overview" aria-label="購物進度">
+        <div class="overview-heading"><div><span class="section-kicker">YOUR PROGRESS</span><h2>購物進度</h2></div><div class="overview-fraction"><strong id="done-count">0</strong><span> / </span><span id="total-count">0</span><small> 件商品</small></div></div>
+        <div class="progress-track"><div id="progress-bar" class="progress-fill"></div></div>
+        <div class="overview-bottom"><span id="progress-label">開始建立你的購物清單</span><span id="remaining-count">待購 0 項</span></div>
+      </section>
+
+      <section class="list-section">
+        <div class="list-heading"><div><span class="section-kicker">THE SHOPPING LIST</span><h2>購物清單 <span id="list-count">0</span></h2></div><button class="primary-button" id="add-button" type="button"><i data-lucide="plus">+</i> 新增商品</button></div>
+
+        <div class="rate-bar"><div class="rate-icon"><i data-lucide="arrow-left-right">↔</i></div><div class="rate-copy"><span>日圓匯率 <strong id="rate-value">載入中</strong></span><small id="rate-status">正在取得最新匯率</small></div><button id="rate-button" class="icon-button" type="button" title="設定匯率" aria-label="設定匯率"><i data-lucide="settings-2">⚙</i></button></div>
+
+        <div class="toolbar"><label class="search-box"><i data-lucide="search">⌕</i><input id="search" type="search" placeholder="搜尋想買的商品" aria-label="搜尋商品"></label><div class="filter-row"><label><span class="sr-only">商品分類</span><select id="category-filter"><option value="">所有分類</option></select></label><label><span class="sr-only">購買店家</span><select id="store-filter"><option value="">所有店家</option></select></label></div></div>
+        <div class="list-controls"><div class="tabs" role="group" aria-label="購買狀態"><button class="tab active" data-status="all" type="button">全部 <span id="tab-all">0</span></button><button class="tab" data-status="pending" type="button">待購買 <span id="tab-pending">0</span></button><button class="tab" data-status="done" type="button">已完成 <span id="tab-done">0</span></button></div><span class="sort-label">待購優先</span></div>
+        <div id="item-list" class="item-list" aria-live="polite"></div>
+        <div id="empty-state" class="empty-state" hidden><div class="empty-icon"><i data-lucide="shopping-bag">♧</i></div><h3 id="empty-title">你的清單還是空的</h3><p id="empty-description">先把想買的東西記下來吧。</p><button class="empty-add" id="empty-add" type="button">＋ 新增第一個商品</button></div>
+      </section>
+    </main>
+    <footer><span>MADE FOR YOUR NEXT TRIP <span class="footer-star">✳</span></span><span>資料儲存於此裝置的瀏覽器</span></footer>
+  </div>
+
+  <dialog id="item-dialog" class="modal"><form id="item-form"><div class="modal-header"><div><span class="section-kicker">SHOPPING NOTE</span><h2 id="form-title">新增商品</h2></div><button class="icon-button close-dialog" type="button" aria-label="關閉" title="關閉"><i data-lucide="x">×</i></button></div><div class="form-body">
+    <label class="field full"><span>商品名稱 <b>*</b></span><input name="name" required maxlength="100" placeholder="例如：合利他命 EX Plus"></label>
+    <div class="form-grid"><label class="field"><span>商品分類</span><input name="category" list="categories" maxlength="50" placeholder="例如：藥品"><datalist id="categories"></datalist></label><label class="field"><span>預計購買店家</span><input name="store" list="stores" maxlength="50" placeholder="例如：藥妝店"><datalist id="stores"></datalist></label></div>
+    <div class="field"><span>商品截圖</span><div class="image-field"><img id="image-preview" alt="商品截圖預覽" hidden><div class="image-actions"><label class="upload-button" for="item-image"><i data-lucide="image-plus">＋</i> 選擇截圖</label><input id="item-image" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only"><button id="remove-image" class="remove-image" type="button" hidden>移除截圖</button><small>JPG、PNG 或 WebP，最大 10 MB</small></div></div></div>
+    <div class="form-divider"><span>價格比較</span><small>每件參考售價</small></div>
+    <div class="form-grid"><label class="field"><span>台灣售價 <em>TWD</em></span><input name="taiwanPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="未填寫"></label><label class="field"><span>日本售價 <em>JPY</em></span><input name="japanPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="未填寫"></label></div>
+    <div class="form-divider"><span>購買記錄</span><small>可隨時更新</small></div>
+    <div class="form-grid"><label class="field"><span>目標數量</span><input name="target" type="number" min="1" step="1" inputmode="numeric" required value="1"></label><label class="field"><span>已購數量</span><input name="bought" type="number" min="0" step="1" inputmode="numeric" required value="0"></label></div>
+    <label class="field full"><span>實際購買總價 <em>JPY</em></span><input name="actualPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="已購商品的支付總額"></label>
+    <label class="field full"><span>備註</span><textarea name="note" rows="3" maxlength="500" placeholder="規格、實際店家或其他想記住的事"></textarea></label>
+  </div><div class="modal-footer"><button id="delete-button" class="delete-button" type="button" hidden><i data-lucide="trash-2">×</i> 刪除</button><button class="secondary-button close-dialog" type="button">取消</button><button class="primary-button" type="submit">儲存商品</button></div></form></dialog>
+
+  <dialog id="rate-dialog" class="modal small-modal"><form id="rate-form"><div class="modal-header"><div><span class="section-kicker">EXCHANGE RATE</span><h2>匯率設定</h2></div><button class="icon-button close-dialog" type="button" aria-label="關閉" title="關閉"><i data-lucide="x">×</i></button></div><div class="form-body"><p class="modal-description">設定 1 日圓等於多少新台幣。</p><label class="field"><span>手動匯率 <em>TWD / JPY</em></span><input name="rate" type="number" min="0.00000001" step="any" inputmode="decimal" required placeholder="例如：0.21"></label><p class="rate-note" id="rate-dialog-status"></p></div><div class="modal-footer"><button class="secondary-button" id="auto-rate" type="button">使用自動匯率</button><button class="primary-button" type="submit">儲存匯率</button></div></form></dialog>
+  <dialog id="image-dialog" class="modal image-dialog"><div class="modal-header"><h2>商品截圖</h2><button class="icon-button close-dialog" type="button" aria-label="關閉" title="關閉"><i data-lucide="x">×</i></button></div><img id="full-image" alt="商品截圖"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
